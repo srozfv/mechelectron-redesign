@@ -35,7 +35,9 @@ export function createSpinViewer(container) {
 
   async function load(url) {
     const id = ++request;
-    const path = url.replace(/\.glb$/, '-spin.webp');
+    const atlas = new URL(url);
+    atlas.pathname = atlas.pathname.replace(/\.glb$/, '-spin.webp');
+    const path = atlas.href;
     if (!cache.has(path)) {
       const image = new Image();
       image.src = path;
