@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 const pages = {
   home: 'index.html',
   catalog: 'catalog/index.html',
+  product: 'product/index.html',
   support: 'support/index.html',
   partners: 'partners/index.html',
   news: 'news/index.html',
