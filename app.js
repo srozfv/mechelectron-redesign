@@ -29,6 +29,9 @@ if (page === 'home') {
 if (page === 'catalog') {
   import('./catalog.js').then(({ mountCatalog }) => mountCatalog(asset, base));
 }
+if (page === 'product') {
+  import('./product.js').then(({ mountProduct }) => mountProduct(asset, base));
+}
 if (page === 'contacts') {
   const toast = document.querySelector('#toast');
   const contactForm = document.querySelector('#contact-form');
