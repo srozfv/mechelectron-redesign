@@ -1,0 +1,54 @@
+name: Publish website
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - name: Import website source from the initial upload
+        if: ${{ hashFiles('mechelectron-website.zip') != '' }}
+        run: |
+          unzip -q -o mechelectron-website.zip
+          git rm mechelectron-website.zip
+          git add -- .gitignore README.md package.json package-lock.json vite.config.js app.js style.css index.html catalog.js catalog-data.json overview.js viewer.js spin-viewer.js about catalog contacts news partners support public source
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Add the complete Mechelectron website'
+          git push origin HEAD:main
+      - name: Check for website source
+        id: source
+        run: |
+          if [ -f package-lock.json ]; then echo "ready=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-node@v4
+        if: steps.source.outputs.ready == 'true'
+        with:
+          node-version: 22
+          cache: npm
+      - name: Build website
+        if: steps.source.outputs.ready == 'true'
+        run: npm ci && npm run build
+      - uses: actions/upload-pages-artifact@v4
+        if: steps.source.outputs.ready == 'true'
+        with:
+          path: dist
+    outputs:
+      ready: ${{ steps.source.outputs.ready }}
+  deploy:
+    needs: build
+    if: needs.build.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
