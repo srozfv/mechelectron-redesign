@@ -1,5 +1,5 @@
 const models = {
-  crane: { name: 'Крановые весы ВКМ-X', id: 'vkm-10', camera: [2.4,1.15,5.3] },
+  crane: { name: 'Весы крановые ВКМ-X', id: 'vkm-10', camera: [-3.2,1.2,7.4] },
   platform: { name: 'Платформенные весы ВЭТ-1-2С', id: 'vet-1-2c', camera: [3.7,3.8,5.2] },
   retail: { name: 'Торговые весы ВР4900-14', id: 'vr4900-14', camera: [3.2,3.3,5.1] },
 };
