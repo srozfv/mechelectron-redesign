@@ -105,15 +105,17 @@ def home(base):
       <p class="eyebrow"><span></span> Мехэлектрон-М</p>
       <h1>Весы для бизнеса</h1>
       <p class="hero-lead">Электронные весы, торговое и упаковочное оборудование для магазинов, складов и производства.</p>
-      <div class="actions">{button('catalog/','Смотреть каталог')}{button('#overview',icon('cube')+' Открыть 3D-обзор','outline-light','data-open-viewer')}</div>
+      <div class="actions equal-actions">{button('catalog/','Смотреть каталог')}{button('#overview',icon('cube')+' Открыть 3D-обзор','outline-light','data-open-viewer')}</div>
     </div>
-    <div class="hero-art">
-      <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
-      <div class="hero-halo"></div>
-      <img class="hero-product" src="{asset(base,'models/crane.webp')}" width="1000" height="1000" alt="Крановые весы ВКМ-X с индикатором и грузовым крюком" fetchpriority="high">
-      <div class="hero-art-label"><strong>ВКМ-X</strong><span>Крановые весы</span></div>
-    </div>
-    <div class="hero-foot"><span>Российская компания с 2008 года</span><a href="https://mechelectron.ru/news/extending_warranty/">2 года гарантии на весовое оборудование Мехэлектрон-М</a><a href="contacts/">Подбор оборудования</a></div>
+    <figure class="hero-art">
+      <div class="hero-artwork">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+        <div class="hero-halo"></div>
+        <img class="hero-product" src="{asset(base,'models/crane.webp')}" width="1000" height="1000" alt="Крановые весы ВКМ-X с индикатором и грузовым крюком" fetchpriority="high">
+      </div>
+      <figcaption class="hero-art-label"><strong>ВКМ-X</strong><span>Крановые весы</span></figcaption>
+    </figure>
+    <div class="hero-foot"><span>Российская компания с 2008 года</span><a href="contacts/">Подбор оборудования</a></div>
   </div>
 </section>
 <section class="section wrap" id="directions">
@@ -183,6 +185,15 @@ def catalog(base):
 </section>
 <dialog id="product-dialog" class="product-dialog" aria-label="Карточка оборудования"><div class="dialog-frame"><button class="dialog-close" type="button" aria-label="Закрыть карточку">{icon('close')}</button><div id="product-content"></div></div></dialog>
 {contact_cta(base)}
+'''
+
+def product(base):
+    return f'''
+<div class="wrap product-page" id="product-page">
+  <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="{base}catalog/">Каталог</a><a id="product-category" href="{base}catalog/" hidden></a></nav>
+  <div id="product-detail"></div>
+  <noscript><p>Откройте модель в <a href="https://mechelectron.ru/catalog/">каталоге производителя</a>.</p></noscript>
+</div>
 '''
 
 def about(base):
@@ -258,6 +269,7 @@ def news(base):
 
 pages={'home':('Мехэлектрон-М — весы и оборудование для бизнеса','Электронные весы, торговое и упаковочное оборудование. Мехэлектрон-М, Москва.',home),
        'news':('Новости — Мехэлектрон-М','Новые модели и поступления оборудования.',news),
+       'product':('Карточка оборудования — Мехэлектрон-М','Характеристики и наличие оборудования.',product),
        'catalog':('Каталог оборудования — Мехэлектрон-М','Каталог весов, торгового, складского и упаковочного оборудования.',catalog),
        'about':('О компании — Мехэлектрон-М','История и направления работы компании Мехэлектрон-М.',about),
        'support':('Поддержка и ремонт — Мехэлектрон-М','Ремонт, запчасти, документация и видеообзоры оборудования.',support),
