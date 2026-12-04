@@ -133,7 +133,7 @@ def home(base):
       <a class="text-link" id="model-details" href="catalog/?model=vkm-10">Подробнее о модели</a>
     </div>
     <div class="stage" id="model-stage">
-      <img id="model-poster" src="{asset(base,'models/crane.webp')}" alt="Весы крановые ВКМ-X" loading="lazy" decoding="async">
+      <img id="model-poster" src="{asset(base,'models/crane.webp?v=vkm-x-original')}" alt="Весы крановые ВКМ-X" loading="lazy" decoding="async">
       <div id="model-canvas" hidden></div>
       <button id="activate-model" type="button" class="button primary">{icon('cube')} Включить вращение</button>
       <div class="model-controls" id="model-controls" hidden role="group" aria-label="Управление 3D-моделью">
