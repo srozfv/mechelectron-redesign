@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru" data-base="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Каталог весов, торгового, складского и упаковочного оборудования.">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Каталог оборудования — Мехэлектрон-М">
+  <meta property="og:description" content="Каталог весов, торгового, складского и упаковочного оборудования.">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <title>Каталог оборудования — Мехэлектрон-М</title>
+</head>
+<body data-page="catalog">
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="site-header" id="top">
+    <div class="header-inner wrap">
+      <a class="brand" href="../" aria-label="Мехэлектрон-М, главная"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M8 28V12h4.5L20 21l7.5-9H32v16h-5V19.6l-7 8-7-8V28Z" fill="currentColor"/></svg></span><span class="brand-name">МЕХЭЛЕКТРОН<span>–М</span></span></a>
+      <nav class="desktop-nav" aria-label="Основное меню"><a href="../catalog/" aria-current="page">Каталог</a><a href="../about/">О компании</a><a href="../support/">Поддержка</a><a href="../partners/">Партнёрам</a><a href="../contacts/">Контакты</a></nav>
+      <a class="header-phone" href="tel:+74957246508" aria-label="Позвонить по номеру +7 (495) 724-65-08"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 3.5h-3A1.5 1.5 0 0 0 3 5a16 16 0 0 0 16 16 1.5 1.5 0 0 0 1.5-1.5v-3l-5-2-2 2a12 12 0 0 1-6-6l2-2-2-5Z"/></svg><span>+7 (495) 724-65-08</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/></svg><span>Меню</span></button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <nav class="wrap" aria-label="Меню"><a href="../catalog/" aria-current="page">Каталог</a><a href="../about/">О компании</a><a href="../support/">Поддержка</a><a href="../partners/">Партнёрам</a><a href="../contacts/">Контакты</a><a class="menu-phone" href="tel:+74957246508">+7 (495) 724-65-08</a></nav>
+    </div>
+  </header>
+  <main id="content">
+<section class="page-intro"><div class="wrap"><h1>Каталог оборудования</h1><p>Весы для торговли и производства, оборудование для маркировки и упаковки.</p></div></section>
+<section class="wrap catalog section">
+  <div class="catalog-toolbar">
+    <label class="search-label">Поиск по каталогу<input id="catalog-search" type="search" placeholder="Например, ВКМ-X или запайщик" autocomplete="off"></label>
+    <label class="select-label">Тип оборудования<select id="catalog-kind"><option value="">Все типы</option></select></label>
+  </div>
+  <div class="filters" role="group" aria-label="Разделы каталога">
+    <button type="button" data-filter="" aria-pressed="true">Весь каталог</button><button type="button" data-filter="scale" aria-pressed="false">Весы</button><button type="button" data-filter="trade" aria-pressed="false">Торговое</button><button type="button" data-filter="pack" aria-pressed="false">Упаковочное</button>
+  </div>
+  <p id="catalog-count" class="muted" role="status"></p>
+  <div id="catalog-grid" class="product-grid"></div>
+  <div id="catalog-empty" class="panel empty" hidden><h2>Ничего не нашли</h2><p>Попробуйте другое название или снимите фильтры.</p><button class="button outline" id="catalog-clear" type="button">Сбросить фильтры</button></div>
+  <button class="button outline more" type="button" id="catalog-more" hidden>Показать ещё</button>
+  <noscript><a href="https://mechelectron.ru/catalog/">Открыть каталог оборудования</a></noscript>
+</section>
+<dialog id="product-dialog" class="product-dialog" aria-label="Карточка оборудования"><div class="dialog-frame"><button class="dialog-close" type="button" aria-label="Закрыть карточку"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button><div id="product-content"></div></div></dialog>
+<section class="section wrap"><div class="contact-cta"><div><h2>Нужна помощь с выбором?</h2><p>Расскажите, что взвешиваете и где будет работать оборудование.</p></div><div class="actions"><a class="button primary" href="../contacts/" >Связаться с нами</a><a class="button outline-light" href="tel:+74957246508" >Позвонить</a></div></div></section>
+</main>
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div><a class="brand" href="../" aria-label="Мехэлектрон-М, главная"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M8 28V12h4.5L20 21l7.5-9H32v16h-5V19.6l-7 8-7-8V28Z" fill="currentColor"/></svg></span><span class="brand-name">МЕХЭЛЕКТРОН<span>–М</span></span></a><p>Весовое, торговое и упаковочное оборудование</p></div>
+      <nav aria-label="Разделы сайта"><a href="../catalog/" aria-current="page">Каталог</a><a href="../about/">О компании</a><a href="../support/">Поддержка</a><a href="../partners/">Партнёрам</a><a href="../contacts/">Контакты</a><a href="../news/">Новости</a></nav>
+      <div class="footer-contact"><a href="tel:+74957246508">+7 (495) 724-65-08</a><a href="mailto:info@mechelectron.ru">info@mechelectron.ru</a><span>Москва, Кировоградский проезд, 3, к. 2</span></div>
+    </div>
+    <div class="wrap footer-bottom"><span>© ООО «Мехэлектрон-М»</span><a href="#top">Наверх ↑</a></div>
+  </footer>
+  <script type="module" src="../app.js"></script>
+</body>
+</html>
