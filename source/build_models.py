@@ -1,5 +1,6 @@
 """Generate site-ready GLB files and matching posters with Blender 4.x."""
 import math
+import sys
 from pathlib import Path
 import bpy
 from mathutils import Vector
@@ -79,37 +80,101 @@ def label(name, value, location, size, mat, rotation=math.pi/2):
     curve.materials.append(mat)
 
 def crane(m):
-    dark, steel, rubber, orange, cyan, led, white = m
-    block('Main cast aluminium case', (0,0,0), (1.72,.69,1.05), orange, .145)
-    block('Machined front lip', (0,-.337,0), (1.65,.105,.94), orange, .106)
-    block('Seal', (0,-.396,0), (1.49,.044,.79), rubber, .105)
-    block('Control panel', (0,-.427,0), (1.37,.04,.69), dark, .08)
-    block('Display bezel', (0,-.45,.052), (1.17,.026,.338), steel, .045)
-    block('Display glass', (0,-.47,.052), (1.11,.023,.276), rubber, .032)
-    label('LED digits','0.000',(-.02,-.485,.065),.215,led)
-    label('Unit','kg',(.43,-.485,-.015),.055,white)
-    label('Series','MECHELECTRON  /  VKM-X',(0,-.454,.268),.052,white)
-    for x, color, name in [(-.45,cyan,'Zero'),(0,steel,'Tare'),(.45,led,'Power')]:
-        block(name,(x,-.456,-.211),(.218,.033,.091),color,.018)
-        label(name+' mark', {'Zero':'ZERO','Tare':'TARE','Power':'ON/OFF'}[name],(x,-.474,-.211),.035,white)
-    for x in [-.722,.722]:
-        for z in [-.335,.335]:
-            shaft('Face bolt',(x,-.409,z),.026,.018,steel,True)
-            block('Bolt slot',(x,-.421,z),(.031,.004,.006),dark,.001)
-    block('Rear access panel',(0,.346,.012),(1.095,.045,.62),dark,.065)
-    for x in [-.42,.42]:
-        for z in [-.21,.23]:
-            shaft('Access panel screw',(x,.375,z),.022,.025,steel,True)
-    shaft('Upper mount',(0,0,.532),.187,.175,steel)
-    shaft('Upper pin',(0,0,.661),.109,.32,steel,True)
-    tubing('Forged shackle',[(-.18,0,.66),(-.25,0,.95),(-.17,0,1.25),(0,0,1.35),(.17,0,1.25),(.25,0,.95),(.18,0,.66)],
-           [1,1,1,.95,1,1,1],.064,steel)
-    shaft('Swivel base',(0,0,-.564),.21,.17,steel)
-    shaft('Swivel neck',(0,0,-.709),.112,.17,steel)
-    tubing('Forged load hook',[(0,0,-.77),(.014,0,-.93),(-.19,0,-1.05),(-.218,0,-1.28),(-.03,0,-1.431),(.21,0,-1.355),(.275,0,-1.17),(.21,0,-1.063)],
-           [1.32,1.38,1.31,1.18,1,.77,.48,.12],.095,steel)
-    latch = block('Safety latch',(.075,-.025,-1.035),(.34,.075,.039),steel,.015)
-    latch.rotation_euler.y = .28
+    dark, steel, rubber, _, _, _, _ = m
+    orange = material('Оранжевая окраска корпуса', (1.0, .185, .018), .08, .31)
+    forged = material('Чёрная кованая сталь', (.026, .021, .017), .66, .32)
+    galvanized = material('Оцинкованные проушины', (.34, .33, .29), .74, .40)
+    silver = material('Оси и крепёж', (.64, .62, .60), .88, .27)
+
+    # The casting is deeper behind the face and slightly narrower at the base.
+    def casting(name, profiles, bevel):
+        vertices = []
+        for y, width, top, bottom in profiles:
+            vertices.extend([(-width/2,y,bottom), (width/2,y,bottom), (width/2,y,top), (-width/2,y,top)])
+        faces = [(3,2,1,0)]
+        for ring in range(len(profiles)-1):
+            start=ring*4
+            faces.extend((start+i, start+(i+1)%4, start+4+(i+1)%4, start+4+i) for i in range(4))
+        end=len(vertices)-4
+        faces.append((end,end+1,end+2,end+3))
+        mesh=bpy.data.meshes.new(name)
+        mesh.from_pydata(vertices,[],[tuple(reversed(face)) for face in faces])
+        mesh.update()
+        obj=bpy.data.objects.new(name,mesh)
+        bpy.context.collection.objects.link(obj)
+        mod=obj.modifiers.new('Скругления литья','BEVEL')
+        mod.width=bevel
+        mod.segments=7
+        obj.modifiers.new('Нормали','WEIGHTED_NORMAL')
+        return finish(obj,name,orange)
+
+    casting('Задняя литая половина', [(-.10,1.66,.657,-.61),(.74,1.57,.553,-.57)],.14)
+    block('Стык половин корпуса',(0,-.116,.016),(1.72,.075,1.22),orange,.175)
+    casting('Лицевая литая половина', [(-.53,1.60,.55,-.56),(-.145,1.71,.65,-.61)],.13)
+
+    # The lettering, display and switches use the manufacturer's front photograph.
+    # A rounded face mesh samples only the black insert. The cast housing remains 3D.
+    photo = bpy.data.images.load(str(OUT / 'crane-front.webp'),check_existing=True)
+    photo.pack()
+    face = material('Оригинальная шкала и маркировка',(.15,.15,.15),0,.62)
+    nodes=face.node_tree.nodes
+    texture=nodes.new('ShaderNodeTexImage')
+    texture.image=photo
+    shader=nodes.get('Principled BSDF')
+    face.node_tree.links.new(texture.outputs['Color'],shader.inputs['Base Color'])
+    face.node_tree.links.new(texture.outputs['Color'],shader.inputs['Emission Color'])
+    shader.inputs['Emission Strength'].default_value=.22
+    # Pixel coordinates are measured on the 486 × 730 reference view.
+    x0,z0,x1,z1=151,310,346,427
+    fw,fh=1.30,.781
+    radius=.123
+    pts=[]
+    for cx, cz, start in [(fw/2-radius,fh/2-radius,0),(-fw/2+radius,fh/2-radius,90),
+                          (-fw/2+radius,-fh/2+radius,180),(fw/2-radius,-fh/2+radius,270)]:
+        for i in range(9):
+            angle=math.radians(start+i*90/8)
+            pts.append((cx+radius*math.cos(angle),-.533,.033+cz+radius*math.sin(angle)))
+    mesh=bpy.data.meshes.new('Панель индикации')
+    mesh.from_pydata(pts,[],[tuple(range(len(pts)))])
+    mesh.update()
+    uv=mesh.uv_layers.new()
+    for loop in mesh.loops:
+        x,_,z=pts[loop.vertex_index]
+        px=x0+(x/fw+.5)*(x1-x0)
+        py=z1-((z-.033)/fh+.5)*(z1-z0)
+        uv.data[loop.index].uv=(px/486,1-py/730)
+    obj=bpy.data.objects.new('Панель индикации',mesh)
+    bpy.context.collection.objects.link(obj)
+    finish(obj,'Панель индикации',face)
+
+    for x in (-.857,.857):
+        for z in (-.388,.386):
+            shaft('Литое ухо крепежа',(x,-.238,z),.084,.191,orange,True)
+            shaft('Винт фланца',(x,-.344,z),.031,.031,silver,True)
+            slot=block('Шлиц винта',(x,-.363,z),(.028,.004,.006),dark,.001)
+            slot.rotation_euler.y=.35
+
+    block('Верхняя проушина',(0,.10,.863),(.375,.32,.49),galvanized,.031)
+    pin=shaft('Ось верхней скобы',(0,.10,1.047),.122,.45,forged)
+    pin.rotation_euler.y=math.pi/2
+    for x in (-.231,.231):
+        cap=shaft('Головка оси скобы',(x,.10,1.047),.087,.039,silver)
+        cap.rotation_euler.y=math.pi/2
+    tubing('Верхняя скоба',[(0,-.18,1.053),(0,-.19,1.40),(0,-.25,1.76),
+           (0,-.18,1.99),(0,.12,2.088),(0,.41,1.99),(0,.48,1.76),
+           (0,.39,1.42),(0,.38,1.053)],[1.14,1,1,1,1,1,1,1,1.14],.087,forged)
+
+    block('Нижняя проушина',(0,.10,-.810),(.405,.296,.47),galvanized,.025)
+    pin=shaft('Ось грузового крюка',(0,.10,-.963),.135,.49,silver)
+    pin.rotation_euler.y=math.pi/2
+    tubing('Грузовой крюк',[(0,.13,-.88),(0,.27,-1.06),(0,.20,-1.24),
+           (0,.38,-1.49),(0,.35,-1.68),(0,.11,-1.82),(0,-.16,-1.78),
+           (0,-.32,-1.62),(0,-.35,-1.36),(0,-.31,-1.31)],
+           [1.32,1.42,1.39,1.43,1.35,1.18,.95,.79,.37,.14],.11,forged)
+    latch=block('Пружинный предохранитель',(.016,-.181,-1.309),(.086,.045,.36),silver,.015)
+    latch.rotation_euler.x=-.48
+    shaft('Палец защёлки',(.016,-.095,-1.16),.033,.106,silver).rotation_euler.y=math.pi/2
+
 
 def platform(m):
     dark, steel, rubber, orange, cyan, led, white = m
@@ -208,9 +273,11 @@ def render(name, camera, target, size):
         bpy.ops.render.render(write_still=True)
 
 for name, builder, camera, target, size in [
-        ('crane',crane,(3.4,-7.4,2.55),(0,0,-.03),3.38),
+        ('crane',crane,(-3.2,-7.4,1.2),(0,.07,.13),4.53),
         ('platform',platform,(4,-6,4.3),(-.14,.0,-.02),4.27),
         ('retail',retail,(3.3,-4.8,3.8),(0,0,-.03),3.12)]:
+    if '--' in sys.argv and name not in sys.argv[sys.argv.index('--')+1:]:
+        continue
     bpy.ops.wm.read_factory_settings(use_empty=True)
     mats = [
         material('Charcoal enamel',(.020,.030,.044),.24,.32),
