@@ -1,9 +1,10 @@
 """Pack Blender's transparent PNG posters into WebP and 12-frame atlases."""
+import sys
 from pathlib import Path
 from PIL import Image
 
 out = Path(__file__).resolve().parents[1] / 'public' / 'assets' / 'models'
-for model in ('crane', 'platform', 'retail'):
+for model in (sys.argv[1:] or ('crane', 'platform', 'retail')):
     poster = out / (model + '.png')
     Image.open(poster).save(poster.with_suffix('.webp'), quality=88, method=6)
     poster.unlink()
