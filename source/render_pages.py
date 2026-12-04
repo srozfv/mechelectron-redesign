@@ -113,7 +113,7 @@ def home(base):
       <img class="hero-product" src="{asset(base,'models/crane.webp')}" width="1000" height="1000" alt="Крановые весы ВКМ-X с индикатором и грузовым крюком" fetchpriority="high">
       <div class="hero-art-label"><strong>ВКМ-X</strong><span>Крановые весы</span></div>
     </div>
-    <div class="hero-foot"><span>Российская компания с 2008 года</span><a href="contacts/">Подбор оборудования</a></div>
+    <div class="hero-foot"><span>Российская компания с 2008 года</span><a href="https://mechelectron.ru/news/extending_warranty/">2 года гарантии на весовое оборудование Мехэлектрон-М</a><a href="contacts/">Подбор оборудования</a></div>
   </div>
 </section>
 <section class="section wrap" id="directions">
