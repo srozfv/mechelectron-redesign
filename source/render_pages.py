@@ -111,9 +111,9 @@ def home(base):
       <div class="hero-artwork">
         <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
         <div class="hero-halo"></div>
-        <img class="hero-product" src="{asset(base,'models/crane.webp')}" width="1000" height="1000" alt="Крановые весы ВКМ-X с индикатором и грузовым крюком" fetchpriority="high">
+        <img class="hero-product" src="{asset(base,'models/crane-photo.webp')}" width="998" height="1500" alt="Весы крановые ВКМ-X" fetchpriority="high">
       </div>
-      <figcaption class="hero-art-label"><strong>ВКМ-X</strong><span>Крановые весы</span></figcaption>
+      <figcaption class="hero-art-label"><a href="product/?model=vkm-10">Весы крановые ВКМ-X</a></figcaption>
     </figure>
     <div class="hero-foot"><span>Российская компания с 2008 года</span><a href="contacts/">Подбор оборудования</a></div>
   </div>
@@ -126,14 +126,14 @@ def home(base):
   <div class="wrap overview-grid">
     <div class="overview-copy"><p class="eyebrow">Обзор оборудования</p><h2>Рассмотрите в 3D</h2>
       <div class="model-picker" role="group" aria-label="Выбор оборудования">
-        <button type="button" data-model="crane" aria-pressed="true"><strong>ВКМ-X</strong><span>Крановые весы</span></button>
+        <button type="button" data-model="crane" aria-pressed="true"><strong>Весы крановые ВКМ-X</strong></button>
         <button type="button" data-model="platform" aria-pressed="false"><strong>ВЭТ-1-2С</strong><span>Платформенные весы</span></button>
         <button type="button" data-model="retail" aria-pressed="false"><strong>ВР4900-14</strong><span>Торговые весы</span></button>
       </div>
       <a class="text-link" id="model-details" href="catalog/?model=vkm-10">Подробнее о модели</a>
     </div>
     <div class="stage" id="model-stage">
-      <img id="model-poster" src="{asset(base,'models/crane.webp')}" alt="Крановые весы ВКМ-X" loading="lazy" decoding="async">
+      <img id="model-poster" src="{asset(base,'models/crane.webp')}" alt="Весы крановые ВКМ-X" loading="lazy" decoding="async">
       <div id="model-canvas" hidden></div>
       <button id="activate-model" type="button" class="button primary">{icon('cube')} Включить вращение</button>
       <div class="model-controls" id="model-controls" hidden role="group" aria-label="Управление 3D-моделью">
