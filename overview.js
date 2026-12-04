@@ -1,5 +1,5 @@
 const models = {
-  crane: { name: 'Крановые весы ВКМ-X', id: 'vkm-10', camera: [2.4,1.15,5.3] },
+  crane: { name: 'Весы крановые ВКМ-X', id: 'vkm-10', camera: [-3.2,1.2,7.4] },
   platform: { name: 'Платформенные весы ВЭТ-1-2С', id: 'vet-1-2c', camera: [3.7,3.8,5.2] },
   retail: { name: 'Торговые весы ВР4900-14', id: 'vr4900-14', camera: [3.2,3.3,5.1] },
 };
@@ -19,6 +19,11 @@ export function mountOverview(asset) {
   let interactive = false;
   let pending = false;
 
+  function modelAsset(key, extension) {
+    const revision = key === 'crane' ? '?v=vkm-x-original' : '';
+    return asset('assets/models/' + key + extension + revision);
+  }
+
   async function showModel() {
     const request = ++currentRequest;
     const selection = model;
@@ -28,7 +33,7 @@ export function mountOverview(asset) {
     status.textContent = 'Загружаем модель…';
 
     try {
-      const loaded = await viewer.load(asset('assets/models/' + selection + '.glb'), models[selection].camera);
+      const loaded = await viewer.load(modelAsset(selection,'.glb'), models[selection].camera);
       if (request !== currentRequest || !loaded) return;
       host.hidden = false;
       panel.classList.add('is-interactive');
@@ -47,7 +52,7 @@ export function mountOverview(asset) {
     if (!Object.hasOwn(models,key) || model === key) return;
     model = key;
     buttons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.model === model)));
-    poster.src = asset('assets/models/' + model + '.webp');
+    poster.src = modelAsset(model,'.webp');
     poster.alt = models[model].name;
     details.href = 'catalog/?model=' + models[model].id;
     if (interactive) showModel();
